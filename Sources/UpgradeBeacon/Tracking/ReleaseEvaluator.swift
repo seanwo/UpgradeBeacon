@@ -2,6 +2,12 @@ enum ReleaseStatus: Equatable {
     case unavailable
     case upToDate(Release)
     case candidate(Release)
+
+    func approvedRelease(newerThan installed: Version) -> Release? {
+        guard case .candidate(let release) = self, release.version > installed,
+              release.verdict == .approved else { return nil }
+        return release
+    }
 }
 
 struct ReleaseEvaluation {

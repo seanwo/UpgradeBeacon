@@ -22,7 +22,10 @@ for arch in "${architectures[@]}"; do
 done
 
 app="dist/$configuration/UpgradeBeacon.app"
-mkdir -p "$app/Contents/MacOS"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+swift scripts/render-logo.swift
+cp demo/marketing/upgradebeacon.svg "$app/Contents/Resources/UpgradeBeacon.svg"
+iconutil -c icns .build/UpgradeBeacon.iconset -o "$app/Contents/Resources/UpgradeBeacon.icns"
 cp "$plist" "$app/Contents/Info.plist"
 cp "$binary" "$app/Contents/MacOS/UpgradeBeacon"
 codesign --force --sign - --timestamp=none "$app"

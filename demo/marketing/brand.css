@@ -1,0 +1,61 @@
+/* Apply to the marketing canvas only. Keep captured macOS UI independent. */
+.ub-art{
+  --ub-navy:#112f3b;
+  --ub-teal:#00695c;
+  --ub-mint:#65e4bf;
+  --ub-lime:#adf456;
+  --ub-white:#fff;
+  --ub-mist:#b7ced6;
+  --ub-ink:#153440;
+  --ub-paper:#f5f7f8;
+  --ub-primary:var(--ub-white);
+  --ub-secondary:var(--ub-mist);
+  --ub-accent:var(--ub-mint);
+  box-sizing:border-box;
+  background:var(--ub-navy);
+  color:var(--ub-primary);
+  font:500 var(--ub-body,28px)/1.35 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+}
+.ub-art.ub-light{
+  background:var(--ub-paper);
+  --ub-primary:var(--ub-ink);
+  --ub-secondary:var(--ub-ink);
+  --ub-accent:var(--ub-teal);
+}
+.ub-art .ub-headline{
+  margin:0;
+  font-size:var(--ub-title,64px);
+  font-weight:700;
+  line-height:1.06;
+  letter-spacing:-.03em;
+  text-wrap:balance;
+}
+.ub-art .ub-copy{margin:24px 0 0;color:var(--ub-secondary)}
+.ub-art .ub-accent{color:var(--ub-accent)}
+.ub-art.ub-store{
+  display:grid;
+  width:1280px;
+  height:800px;
+  padding:40px 64px;
+  grid-template-columns:minmax(0,1fr) 484px;
+  gap:48px;
+  align-items:center;
+}
+.ub-store .ub-window{
+  display:block;
+  justify-self:center;
+  max-width:100%;
+  max-height:720px;
+  width:auto;
+  height:auto;
+}
+.ub-art.ub-title-card{
+  --ub-title:96px;
+  --ub-body:40px;
+  width:1920px;
+  height:1080px;
+  display:grid;
+  place-content:center;
+  padding:108px 192px;
+  text-align:center;
+}

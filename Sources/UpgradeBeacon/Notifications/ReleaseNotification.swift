@@ -9,7 +9,7 @@ struct ReleaseNotification: Equatable {
     #if DEBUG
     init(testReportURL: URL?) {
         title = "Test Notification"
-        body = testReportURL == nil ? "Click to open Greenlight." : "Click to open the tracked Greenlight report."
+        body = testReportURL == nil ? "Click to open Greenlight." : "Click to view Greenlight’s verdict for the tracked release."
         reportURL = testReportURL
     }
     #endif

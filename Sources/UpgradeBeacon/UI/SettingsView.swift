@@ -2,25 +2,31 @@ import SwiftUI
 
 struct SettingsView: View {
     @ObservedObject var preferences: MenuBarPreferences
-    let showAbout: () -> Void
+    let showPage: (PanelPage) -> Void
 
     var body: some View {
         SystemSettingsView()
-        PanelSwitch(title: "Show version in menu bar", isOn: $preferences.showVersion)
+        PanelSwitch(title: "Show version in menu bar",
+                    explanation: "Show the macOS version you’re tracking next to the status dot.",
+                    isOn: $preferences.showVersion)
         Divider()
-        ProjectLink()
-        Button(action: showAbout) {
+        pageLink(.about)
+        #if DEBUG
+        pageLink(.debug)
+        #endif
+        Button("Quit UpgradeBeacon") { NSApp.terminate(nil) }
+            .keyboardShortcut("q")
+    }
+
+    private func pageLink(_ page: PanelPage) -> some View {
+        Button { showPage(page) } label: {
             HStack {
-                Text("About")
+                Text(page.rawValue)
                 Spacer()
                 Image(systemName: "chevron.right").foregroundStyle(.secondary)
             }
             .contentShape(Rectangle())
         }
         .buttonStyle(.plain)
-        Button("Quit UpgradeBeacon") { NSApp.terminate(nil) }
-            .keyboardShortcut("q")
-        Divider()
-        Text("Version \(AppInfo.version)").font(.caption).foregroundStyle(.secondary)
     }
 }

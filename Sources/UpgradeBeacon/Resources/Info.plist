@@ -6,6 +6,8 @@
     <string>UpgradeBeacon</string>
     <key>CFBundleExecutable</key>
     <string>UpgradeBeacon</string>
+    <key>CFBundleIconFile</key>
+    <string>UpgradeBeacon.icns</string>
     <key>CFBundleIdentifier</key>
     <string>com.seanwolabs.UpgradeBeacon</string>
     <key>CFBundlePackageType</key>

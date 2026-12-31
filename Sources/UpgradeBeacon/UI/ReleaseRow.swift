@@ -27,13 +27,13 @@ struct ReleaseRow: View {
             }
             .accessibilityElement(children: .combine)
             if let url = display.release?.reportURL {
-                Button("Report ↗") {
+                Button("View Verdict ↗") {
                     if NSWorkspace.shared.open(url) { close() }
                 }
                 .buttonStyle(.link)
                 .font(.callout)
-                .help("View Greenlight report")
-                .accessibilityLabel("View Greenlight report for macOS \(display.version)")
+                .help("View Greenlight’s deployment verdict")
+                .accessibilityLabel("View Greenlight’s deployment verdict for macOS \(display.version)")
                 .frame(maxWidth: .infinity, alignment: .trailing)
             }
         }

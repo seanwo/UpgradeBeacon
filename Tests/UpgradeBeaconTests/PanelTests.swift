@@ -58,8 +58,52 @@ import Testing
 }
 
 @Test func backNavigationReturnsThroughSettings() {
-    #expect(PanelPage.privacy.previous == .about)
+    #if DEBUG
+    #expect(PanelPage.debug.previous == .settings)
+    #endif
     #expect(PanelPage.about.previous == .settings)
     #expect(PanelPage.settings.previous == .releases)
     #expect(PanelPage.releases.previous == nil)
+}
+
+@Test func aboutLinksUseProjectAndPublisherDestinations() {
+    let project = "https://github.com/seanwo/UpgradeBeacon"
+    #expect(AppInfo.project.absoluteString == project)
+    #expect(AppInfo.privacy.absoluteString == project + "/blob/main/PRIVACY.md")
+    #expect(AppInfo.license.absoluteString == project + "/blob/main/LICENSE")
+    #expect(AppInfo.releases.absoluteString == project + "/releases")
+    #expect(AppInfo.issues.absoluteString == project + "/issues")
+    #expect(AppInfo.developer.absoluteString == "https://seanwolabs.com/")
+    #expect(AppInfo.greenlight.absoluteString == "https://greenlightpush.com/about")
+}
+
+@MainActor @Test func softwareUpdateAppearsOnlyForFreshApprovedOrUpToDateStatus() async throws {
+    let suite = UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    let folder = FileManager.default.temporaryDirectory.appending(path: suite)
+    defer {
+        defaults.removePersistentDomain(forName: suite)
+        try? FileManager.default.removeItem(at: folder)
+    }
+    let installed = Version("26.7.5")!
+    let major = Release(version: Version("27.0")!, verdict: .approved, reportURL: nil)
+    var rows = [major, Release(version: installed, verdict: .approved, reportURL: nil)]
+    let coordinator = RefreshCoordinator(cache: ReleaseCache(file: folder.appending(path: "cache.json")),
+        preferences: TrackingPreferences(defaults: defaults), readVersion: { installed },
+        fetch: { _ in ReleaseSnapshot(releases: rows, etag: nil, checkedAt: Date()) })
+    #expect(!coordinator.shouldShowSoftwareUpdate)
+    await coordinator.refresh()?.value
+    #expect(coordinator.shouldShowSoftwareUpdate)
+    coordinator.majorUpgrades = false
+    #expect(coordinator.shouldShowSoftwareUpdate)
+    rows = [major]
+    await coordinator.refresh()?.value
+    #expect(!coordinator.shouldShowSoftwareUpdate)
+    for verdict in [Verdict.pending, .hold, .unknown, .approved] {
+        rows = [major, Release(version: Version("26.7.6")!, verdict: verdict, reportURL: nil)]
+        await coordinator.refresh()?.value
+        #expect(coordinator.shouldShowSoftwareUpdate == (verdict == .approved))
+    }
+    coordinator.networkChanged(connected: false)
+    #expect(!coordinator.shouldShowSoftwareUpdate)
 }

@@ -1,0 +1,5 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="1024" height="1024" viewBox="0 0 152 152" role="img" aria-label="UpgradeBeacon — Broadcast">
+<path d="M62 62H40a22 22 0 1 1 22-22V112a22 22 0 1 1-22-22H112a22 22 0 1 1-22 22V62H62" stroke="#65e4bf" stroke-width="14" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+<circle cx="90" cy="62" r="11" fill="#adf456"/>
+<path d="M90 35 A27 27 0 0 1 117 62 M90 13 A49 49 0 0 1 139 62" stroke="#adf456" stroke-width="12" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+</svg>

@@ -17,8 +17,7 @@ struct VerdictHistory {
         }
         if observed != previous { defaults.set(observed, forKey: key) }
 
-        guard let previous, case .candidate(let release) = tracked,
-              release.version > installed, release.verdict == .approved,
+        guard let previous, let release = tracked.approvedRelease(newerThan: installed),
               previous[release.version.description] != Verdict.approved.rawValue else { return nil }
         return ReleaseNotification(approved: release, installed: installed)
     }

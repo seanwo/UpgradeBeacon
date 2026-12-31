@@ -48,6 +48,13 @@ final class RefreshCoordinator: ObservableObject {
         evaluation.tracked(majorUpgrades: majorUpgrades)
     }
 
+    var shouldShowSoftwareUpdate: Bool {
+        guard freshness == .current else { return false }
+        let status = tracked
+        if case .upToDate = status { return true }
+        return status.approvedRelease(newerThan: installed) != nil
+    }
+
     @discardableResult
     func refresh(_ trigger: Trigger = .automatic) -> Task<Void, Never>? {
         if let request {

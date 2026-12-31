@@ -3,6 +3,7 @@ import SwiftUI
 struct MainView: View {
     private static let majorUpgradesTitle = "Major Upgrades"
 
+    @Environment(\.accessibilityReduceMotion) private var reduceMotion
     @ObservedObject var coordinator: RefreshCoordinator
     let preferences: MenuBarPreferences
     @ObservedObject var navigation: PanelNavigation
@@ -15,17 +16,19 @@ struct MainView: View {
             case .releases:
                 releases
                 Divider()
-                PanelSwitch(title: "Track \(Self.majorUpgradesTitle)", isOn: $coordinator.majorUpgrades)
+                PanelSwitch(title: "Track \(Self.majorUpgradesTitle)",
+                            explanation: "Track minor updates until a newer major version of macOS appears. Turn this off to keep tracking only minor updates.",
+                            isOn: $coordinator.majorUpgrades)
+                Divider()
                 refreshControls
             case .settings:
-                SettingsView(preferences: preferences) { navigation.page = .about }
-                    #if DEBUG
-                    .environmentObject(coordinator)
-                    #endif
+                SettingsView(preferences: preferences, showPage: { navigation.page = $0 })
+            #if DEBUG
+            case .debug:
+                DebugView(reportURL: TrackedDisplay(coordinator).release?.reportURL)
+            #endif
             case .about:
-                AboutView { navigation.page = .privacy }
-            case .privacy:
-                PrivacyView()
+                AboutView()
             }
         }
         .toggleStyle(.switch)
@@ -45,14 +48,20 @@ struct MainView: View {
                 .accessibilityLabel("Back to \(previous.rawValue)")
                 .help("Back")
             }
+            if navigation.page == .releases {
+                ProductLogo(size: 24)
+            }
             Text(navigation.page.rawValue).font(.headline).accessibilityAddTraits(.isHeader)
             Spacer()
             if navigation.page == .releases {
+                if coordinator.shouldShowSoftwareUpdate {
+                    SoftwareUpdateButton(close: close)
+                }
                 Button { navigation.page = .settings } label: {
                     Image(systemName: "gearshape").frame(width: 20, height: 20)
                 }
-                .accessibilityLabel("Settings")
-                .help("Settings")
+                .accessibilityLabel("UpgradeBeacon Settings")
+                .help("UpgradeBeacon Settings")
             }
         }
         .buttonStyle(.plain)
@@ -95,15 +104,29 @@ struct MainView: View {
     }
 
     private var refreshControls: some View {
-        VStack(alignment: .leading, spacing: 6) {
-            HStack {
-                let manual = coordinator.active == .manual
-                Button(manual ? "Checking…" : "Refresh now") { coordinator.refresh(.manual) }
-                    .disabled(coordinator.active != nil)
-                if manual { ProgressView() }
+        let checking = coordinator.active != nil
+        let spinning = checking && !reduceMotion
+        return HStack(spacing: 6) {
+            Button {
+                coordinator.refresh(.manual)
+            } label: {
+                TimelineView(.animation(minimumInterval: 1.0 / 30, paused: !spinning)) { context in
+                    let turn = context.date.timeIntervalSinceReferenceDate.truncatingRemainder(dividingBy: 1)
+                    Image(systemName: "arrow.clockwise")
+                        .font(.system(size: 14))
+                        .rotationEffect(.degrees(spinning ? turn * 360 : 0))
+                        .frame(width: 20, height: 20)
+                        .contentShape(Rectangle())
+                }
             }
+            .buttonStyle(.plain)
+            .disabled(checking)
+            .accessibilityLabel("Refresh Greenlight")
+            .help("Refresh Greenlight")
             Group {
-                if let date = coordinator.snapshot?.checkedAt {
+                if coordinator.active == .manual {
+                    Text("Checking…")
+                } else if let date = coordinator.snapshot?.checkedAt {
                     Text("Last checked \(date, style: .relative) ago")
                 } else {
                     Text("Not yet successfully checked")
@@ -115,32 +138,22 @@ struct MainView: View {
     }
 }
 
-struct PanelSwitch: View {
-    let title: String
-    @Binding var isOn: Bool
-
-    var body: some View {
-        HStack {
-            Text(title)
-            Spacer()
-            Toggle(title, isOn: $isOn).labelsHidden()
-        }
-        .accessibilityElement(children: .combine)
-    }
-}
-
 enum PanelPage: String {
     case releases = "UpgradeBeacon"
     case settings = "Settings"
     case about = "About"
-    case privacy = "Privacy"
+    #if DEBUG
+    case debug = "Debug"
+    #endif
 
     var previous: Self? {
         switch self {
         case .releases: nil
         case .settings: .releases
         case .about: .settings
-        case .privacy: .about
+        #if DEBUG
+        case .debug: .settings
+        #endif
         }
     }
 }

@@ -23,6 +23,10 @@ Use `scripts/install.sh release` to install the universal build from `dist/relea
 To build without installing or launching, use `scripts/build.sh` or
 `scripts/build.sh release`. Choose **Settings → Quit UpgradeBeacon** to quit manually.
 
+In debug builds, use **Settings → Debug → Send Test Notification** to test delivery and the verdict link without changing tracking history. Enable notifications first. Release builds omit the Debug page.
+
+The build copies the transparent [Broadcast SVG](../demo/marketing/upgradebeacon.svg) into the app for the panel and About screen. AppKit renders the system icon on navy, and iconutil packages all ten sizes as UpgradeBeacon.icns. See the [marketing guide](../demo/marketing/README.md) for palette and export instructions.
+
 ## Check the universal package
 
 ```sh
