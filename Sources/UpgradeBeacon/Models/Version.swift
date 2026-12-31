@@ -1,6 +1,6 @@
 import Foundation
 
-struct Version: Comparable, Hashable, CustomStringConvertible {
+struct Version: Comparable, Hashable, Codable, CustomStringConvertible {
     let major: Int
     let minor: Int
     let patch: Int

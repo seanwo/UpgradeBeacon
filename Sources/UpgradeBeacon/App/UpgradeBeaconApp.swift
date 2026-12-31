@@ -3,6 +3,8 @@ import AppKit
 @main
 @MainActor
 final class UpgradeBeaconApp: NSObject, NSApplicationDelegate {
+    private let coordinator = RefreshCoordinator()
+    private let connectivity = ConnectivityMonitor()
     private var menuBar: MenuBarController?
 
     static func main() throws {
@@ -18,6 +20,8 @@ final class UpgradeBeaconApp: NSObject, NSApplicationDelegate {
     }
 
     func applicationDidFinishLaunching(_ notification: Notification) {
-        menuBar = MenuBarController()
+        menuBar = MenuBarController(coordinator: coordinator)
+        connectivity.start(coordinator)
+        coordinator.refresh()
     }
 }

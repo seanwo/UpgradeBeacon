@@ -1,32 +1,49 @@
 import SwiftUI
+import Combine
 
 @MainActor
 final class MenuBarController: NSObject {
     private let item = NSStatusBar.system.statusItem(withLength: NSStatusItem.variableLength)
     private let popover = NSPopover()
+    private var observation: AnyCancellable?
 
-    override init() {
+    init(coordinator: RefreshCoordinator) {
         super.init()
-        let host = NSHostingController(rootView: MainView())
+        let view = MainView(coordinator: coordinator) { [weak self] in self?.popover.close() }
+        let host = NSHostingController(rootView: view)
+        host.sizingOptions = [.preferredContentSize]
         popover.behavior = .transient
         popover.animates = false
         popover.contentViewController = host
         popover.contentSize = host.view.fittingSize
 
         guard let button = item.button else { return }
-        // Let the menu bar choose the foreground for both the ring and the title.
-        let ring = NSImage(systemSymbolName: "circle", accessibilityDescription: nil)?
-            .withSymbolConfiguration(.init(pointSize: button.font?.pointSize ?? NSFont.systemFontSize,
-                                           weight: .semibold))
-        ring?.isTemplate = true
-        button.image = ring
         button.imagePosition = .imageLeading
         button.imageHugsTitle = true
-        button.title = "—"
-        button.setAccessibilityLabel("UpgradeBeacon, release status unavailable")
         button.target = self
         button.action = #selector(togglePanel)
         button.sendAction(on: [.leftMouseUp, .rightMouseUp])
+        update(TrackedDisplay(coordinator))
+        observation = coordinator.objectWillChange.receive(on: RunLoop.main).sink { [weak self] in
+            self?.update(TrackedDisplay(coordinator))
+        }
+    }
+
+    private func update(_ display: TrackedDisplay) {
+        guard let button = item.button else { return }
+        let symbol = display.color == nil ? "circle" : "circle.fill"
+        var configuration = NSImage.SymbolConfiguration(
+            pointSize: button.font?.pointSize ?? NSFont.systemFontSize, weight: .semibold
+        )
+        if let color = display.color {
+            configuration = configuration.applying(.init(paletteColors: [color]))
+        }
+        let image = NSImage(systemSymbolName: symbol, accessibilityDescription: nil)?
+            .withSymbolConfiguration(configuration)
+        image?.isTemplate = display.color == nil
+        button.image = image
+        button.title = display.version
+        button.setAccessibilityLabel("UpgradeBeacon, \(display.label), \(display.version)")
     }
 
     @objc private func togglePanel(_ button: NSStatusBarButton) {

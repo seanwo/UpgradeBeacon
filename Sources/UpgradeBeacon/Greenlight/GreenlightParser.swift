@@ -57,7 +57,7 @@ enum GreenlightParser {
         return Release(version: version, verdict: verdict, reportURL: reportURL(try field("link")))
     }
 
-    private static func reportURL(_ link: String) -> URL? {
+    static func reportURL(_ link: String) -> URL? {
         guard let url = URL(string: link, encodingInvalidCharacters: false),
               url.scheme == "https", url.host == "greenlightpush.com",
               url.user == nil, url.password == nil, url.port == nil,
