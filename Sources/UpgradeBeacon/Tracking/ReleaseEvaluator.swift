@@ -8,9 +8,12 @@ struct ReleaseEvaluation {
     let major: ReleaseStatus?
     let dot: ReleaseStatus
 
+    func tracksMajor(majorUpgrades: Bool) -> Bool {
+        majorUpgrades && major != nil
+    }
+
     func tracked(majorUpgrades: Bool) -> ReleaseStatus {
-        if majorUpgrades, let major { return major }
-        return dot
+        tracksMajor(majorUpgrades: majorUpgrades) ? (major ?? dot) : dot
     }
 }
 

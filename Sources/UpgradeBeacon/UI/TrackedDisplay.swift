@@ -7,8 +7,12 @@ struct TrackedDisplay {
 
     @MainActor
     init(_ coordinator: RefreshCoordinator) {
-        let current = coordinator.freshness == .current
-        switch coordinator.tracked {
+        self.init(coordinator.tracked, freshness: coordinator.freshness)
+    }
+
+    init(_ status: ReleaseStatus, freshness: RefreshCoordinator.Freshness) {
+        let current = freshness == .current
+        switch status {
         case .unavailable:
             release = nil
             label = "Release data unavailable"
@@ -37,4 +41,6 @@ struct TrackedDisplay {
     }
 
     var version: String { release?.version.description ?? "—" }
+    var symbol: String { color == nil ? "circle" : "circle.fill" }
+    var accessibilityValue: String { release == nil ? label : "\(label), macOS \(version)" }
 }

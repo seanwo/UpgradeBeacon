@@ -7,13 +7,21 @@ has been verified with Swift 6.4.4. Run these commands from the repository root.
 
 ```sh
 swift test
-scripts/build.sh
-open dist/debug/UpgradeBeacon.app
+scripts/install.sh
 ```
 
-The debug build targets the current architecture. Click the hollow circle and
-dash in the menu bar to open the panel. Choose **Quit UpgradeBeacon** before
-launching another build. The app allows one instance per user.
+The installer builds for the current architecture in `dist/debug`, verifies the
+staged app, asks any running copy to quit, replaces `/Applications/UpgradeBeacon.app`,
+and launches it. Your account needs permission to write to `/Applications`.
+The installer leaves preferences and cached releases in place.
+
+Use the installed copy consistently. On macOS 27, switching between the build
+directory and `/Applications` can change the position macOS remembers for the
+menu bar item. The same behavior can affect Bartender layouts.
+
+Use `scripts/install.sh release` to install the universal build from `dist/release`.
+To build without installing or launching, use `scripts/build.sh` or
+`scripts/build.sh release`. Choose **Settings → Quit UpgradeBeacon** to quit manually.
 
 ## Check the universal package
 
