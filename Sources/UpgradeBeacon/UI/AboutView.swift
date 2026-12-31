@@ -36,7 +36,7 @@ struct AboutView: View {
 
 struct PrivacyView: View {
     var body: some View {
-        Text("UpgradeBeacon reads your macOS version on this Mac. Your preferences and cached release information stay on this device.")
+        Text("UpgradeBeacon reads your macOS version on this Mac. Preferences, cached releases, and verdict history stay on this device.")
         Text("Release checks contact Greenlight directly. Greenlight can log standard request details, including your IP address.")
         Text("UpgradeBeacon has no analytics, ads, or accounts.")
         Link("privacy@seanwolabs.com", destination: URL(string: "mailto:privacy@seanwolabs.com")!)

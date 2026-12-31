@@ -5,23 +5,23 @@ enum ReleaseStatus: Equatable {
 }
 
 struct ReleaseEvaluation {
-    let major: ReleaseStatus?
-    let dot: ReleaseStatus
+    let majorUpgrade: ReleaseStatus?
+    let minorUpdate: ReleaseStatus
 
-    func tracksMajor(majorUpgrades: Bool) -> Bool {
-        majorUpgrades && major != nil
+    func tracksMajorUpgrade(majorUpgrades: Bool) -> Bool {
+        majorUpgrades && majorUpgrade != nil
     }
 
     func tracked(majorUpgrades: Bool) -> ReleaseStatus {
-        tracksMajor(majorUpgrades: majorUpgrades) ? (major ?? dot) : dot
+        tracksMajorUpgrade(majorUpgrades: majorUpgrades) ? (majorUpgrade ?? minorUpdate) : minorUpdate
     }
 }
 
 enum ReleaseEvaluator {
     static func evaluate(_ releases: [Release], installed: Version) -> ReleaseEvaluation {
-        let major = releases.filter { $0.version.major > installed.major }
+        let majorUpgrade = releases.filter { $0.version.major > installed.major }
             .max { $0.version < $1.version }
-        let dot = releases.filter { $0.version.major == installed.major }
+        let minorUpdate = releases.filter { $0.version.major == installed.major }
             .max { $0.version < $1.version }
 
         func status(_ release: Release) -> ReleaseStatus {
@@ -29,6 +29,6 @@ enum ReleaseEvaluator {
             return release.version == installed ? .upToDate(release) : .candidate(release)
         }
 
-        return ReleaseEvaluation(major: major.map(status), dot: dot.map(status) ?? .unavailable)
+        return ReleaseEvaluation(majorUpgrade: majorUpgrade.map(status), minorUpdate: minorUpdate.map(status) ?? .unavailable)
     }
 }

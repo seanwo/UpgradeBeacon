@@ -21,44 +21,44 @@ func rejectsMalformedVersions(_ text: String) {
 }
 
 @Test func switchOnlyChangesWhichRowIsTracked() {
-    let major = release("27.3.1")
-    let dot = release("26.7.5")
-    let result = ReleaseEvaluator.evaluate([major, dot], installed: dot.version)
-    #expect(result.major == .candidate(major))
-    #expect(result.dot == .upToDate(dot))
-    #expect(result.tracked(majorUpgrades: true) == result.major)
-    #expect(result.tracked(majorUpgrades: false) == result.dot)
+    let majorUpgrade = release("27.3.1")
+    let minorUpdate = release("26.7.5")
+    let result = ReleaseEvaluator.evaluate([majorUpgrade, minorUpdate], installed: minorUpdate.version)
+    #expect(result.majorUpgrade == .candidate(majorUpgrade))
+    #expect(result.minorUpdate == .upToDate(minorUpdate))
+    #expect(result.tracked(majorUpgrades: true) == result.majorUpgrade)
+    #expect(result.tracked(majorUpgrades: false) == result.minorUpdate)
 }
 
 @Test func newestVersionsWinRegardlessOfVerdictOrFeedOrder() {
-    let major = release("27.3.1", .pending)
-    let dot = release("15.8.5", .hold)
-    let rows = [major, release("26.7.5"), dot, release("15.8.4"), release("27.3")]
+    let majorUpgrade = release("27.3.1", .pending)
+    let minorUpdate = release("15.8.5", .hold)
+    let rows = [majorUpgrade, release("26.7.5"), minorUpdate, release("15.8.4"), release("27.3")]
     let result = ReleaseEvaluator.evaluate(rows, installed: Version("15.8.3")!)
-    #expect(result.major == .candidate(major))
-    #expect(result.dot == .candidate(dot))
+    #expect(result.majorUpgrade == .candidate(majorUpgrade))
+    #expect(result.minorUpdate == .candidate(minorUpdate))
 }
 
-@Test func noNewerGenerationFallsBackToDot() {
-    let dot = release("27.3.1")
-    let result = ReleaseEvaluator.evaluate([dot], installed: Version("27.3")!)
-    #expect(result.major == nil)
-    #expect(result.tracked(majorUpgrades: true) == .candidate(dot))
+@Test func noMajorUpgradeFallsBackToMinorUpdate() {
+    let minorUpdate = release("27.3.1")
+    let result = ReleaseEvaluator.evaluate([minorUpdate], installed: Version("27.3")!)
+    #expect(result.majorUpgrade == nil)
+    #expect(result.tracked(majorUpgrades: true) == .candidate(minorUpdate))
 }
 
-@Test func unknownMajorCannotFallBackToKnownDot() {
-    let dot = release("26.7.5")
-    let result = ReleaseEvaluator.evaluate([release("27.0", .unknown), dot], installed: dot.version)
+@Test func unknownMajorUpgradeCannotFallBackToKnownMinorUpdate() {
+    let minorUpdate = release("26.7.5")
+    let result = ReleaseEvaluator.evaluate([release("27.0", .unknown), minorUpdate], installed: minorUpdate.version)
     #expect(result.tracked(majorUpgrades: true) == .unavailable)
-    #expect(result.tracked(majorUpgrades: false) == .upToDate(dot))
+    #expect(result.tracked(majorUpgrades: false) == .upToDate(minorUpdate))
 }
 
 @Test func missingAndOlderVersionsNeverProveCurrency() {
     let installed = Version("26.7.5")!
-    let major = release("27.0")
-    let result = ReleaseEvaluator.evaluate([major], installed: installed)
-    #expect(result.dot == .unavailable)
-    #expect(result.major == .candidate(major))
+    let majorUpgrade = release("27.0")
+    let result = ReleaseEvaluator.evaluate([majorUpgrade], installed: installed)
+    #expect(result.minorUpdate == .unavailable)
+    #expect(result.majorUpgrade == .candidate(majorUpgrade))
     for rows in [[], [release("26.7.4")], [release("15.8.5")]] {
         let evaluation = ReleaseEvaluator.evaluate(rows, installed: installed)
         #expect(evaluation.tracked(majorUpgrades: true) == .unavailable)

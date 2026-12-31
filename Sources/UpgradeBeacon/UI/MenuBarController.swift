@@ -9,14 +9,14 @@ final class MenuBarController: NSObject, NSPopoverDelegate {
     private let navigation = PanelNavigation()
     private var observation: AnyCancellable?
 
-    init(coordinator: RefreshCoordinator) {
+    init(coordinator: RefreshCoordinator, notifications: NotificationService, login: LoginItemService) {
         super.init()
         let itemName = "UpgradeBeacon"
         item.autosaveName = itemName
         let view = MainView(coordinator: coordinator, preferences: preferences, navigation: navigation) { [weak self] in
             self?.popover.close()
         }
-        let host = NSHostingController(rootView: view)
+        let host = NSHostingController(rootView: view.environmentObject(notifications).environmentObject(login))
         host.sizingOptions = [.preferredContentSize]
         popover.delegate = self
         popover.behavior = .transient

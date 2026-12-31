@@ -4,14 +4,14 @@ import Testing
 
 @Test func trackingMarkerFollowsSelectedRelease() {
     let installed = Version("26.7.5")!
-    let dot = Release(version: installed, verdict: .approved, reportURL: nil)
-    let major = Release(version: Version("27.3.1")!, verdict: .pending, reportURL: nil)
-    let both = ReleaseEvaluator.evaluate([dot, major], installed: installed)
-    #expect(both.tracksMajor(majorUpgrades: true))
-    #expect(!both.tracksMajor(majorUpgrades: false))
-    let current = ReleaseEvaluator.evaluate([dot], installed: installed)
-    #expect(!current.tracksMajor(majorUpgrades: true))
-    #expect(current.tracked(majorUpgrades: true) == .upToDate(dot))
+    let minorUpdate = Release(version: installed, verdict: .approved, reportURL: nil)
+    let majorUpgrade = Release(version: Version("27.3.1")!, verdict: .pending, reportURL: nil)
+    let both = ReleaseEvaluator.evaluate([minorUpdate, majorUpgrade], installed: installed)
+    #expect(both.tracksMajorUpgrade(majorUpgrades: true))
+    #expect(!both.tracksMajorUpgrade(majorUpgrades: false))
+    let current = ReleaseEvaluator.evaluate([minorUpdate], installed: installed)
+    #expect(!current.tracksMajorUpgrade(majorUpgrades: true))
+    #expect(current.tracked(majorUpgrades: true) == .upToDate(minorUpdate))
 }
 
 @Test func releaseRowsPreserveLinksAndMarkPastVerdicts() {

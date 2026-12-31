@@ -7,6 +7,8 @@ final class RefreshCoordinator: ObservableObject {
     enum Freshness { case checking, current, unavailable }
     enum Trigger { case automatic, manual }
 
+    var onSuccessfulCheck: ((ReleaseSnapshot, ReleaseStatus, Version) -> Void)?
+
     @Published private(set) var freshness: Freshness = .checking
     @Published private(set) var snapshot: ReleaseSnapshot?
     @Published private(set) var installed: Version
@@ -89,6 +91,7 @@ final class RefreshCoordinator: ObservableObject {
         snapshot = result
         freshness = .current
         failures = 0
+        onSuccessfulCheck?(result, tracked, installed)
         do {
             try cache.save(result)
         } catch {

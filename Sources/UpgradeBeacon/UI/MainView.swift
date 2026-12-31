@@ -1,6 +1,8 @@
 import SwiftUI
 
 struct MainView: View {
+    private static let majorUpgradesTitle = "Major Upgrades"
+
     @ObservedObject var coordinator: RefreshCoordinator
     let preferences: MenuBarPreferences
     @ObservedObject var navigation: PanelNavigation
@@ -13,10 +15,13 @@ struct MainView: View {
             case .releases:
                 releases
                 Divider()
-                PanelSwitch(title: "Major upgrades", isOn: $coordinator.majorUpgrades)
+                PanelSwitch(title: "Track \(Self.majorUpgradesTitle)", isOn: $coordinator.majorUpgrades)
                 refreshControls
             case .settings:
                 SettingsView(preferences: preferences) { navigation.page = .about }
+                    #if DEBUG
+                    .environmentObject(coordinator)
+                    #endif
             case .about:
                 AboutView { navigation.page = .privacy }
             case .privacy:
@@ -71,12 +76,12 @@ struct MainView: View {
                 Text("Last known releases").font(.caption).foregroundStyle(.secondary)
             }
             let evaluation = coordinator.evaluation
-            let tracksMajor = evaluation.tracksMajor(majorUpgrades: coordinator.majorUpgrades)
+            let tracksMajorUpgrade = evaluation.tracksMajorUpgrade(majorUpgrades: coordinator.majorUpgrades)
             VStack(spacing: 2) {
-                if let major = evaluation.major {
-                    row("Major upgrade", major, tracking: tracksMajor)
+                if let majorUpgrade = evaluation.majorUpgrade {
+                    row(Self.majorUpgradesTitle, majorUpgrade, tracking: tracksMajorUpgrade)
                 }
-                row("Dot release", evaluation.dot, tracking: !tracksMajor)
+                row("Minor Updates", evaluation.minorUpdate, tracking: !tracksMajorUpgrade)
             }
             .padding(.horizontal, -6)
         } else if coordinator.freshness == .unavailable {

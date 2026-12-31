@@ -33,7 +33,7 @@ private let approved = """
     <item><title>[Unknown] macOS 26.8 ()</title><guid>macOS 26.8-new</guid></item>
     """)
     let result = ReleaseEvaluator.evaluate(releases, installed: Version("26.7")!)
-    #expect(result.dot == .unavailable)
+    #expect(result.minorUpdate == .unavailable)
 }
 
 @Test func neverInfersVerdictFromTitleAlone() throws {

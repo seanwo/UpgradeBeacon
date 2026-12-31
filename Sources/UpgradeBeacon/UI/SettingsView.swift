@@ -5,14 +5,7 @@ struct SettingsView: View {
     let showAbout: () -> Void
 
     var body: some View {
-        ForEach(["Notifications", "Launch at login"], id: \.self) { title in
-            HStack {
-                Text(title)
-                Spacer()
-                Text("Not yet available").font(.caption).foregroundStyle(.secondary)
-            }
-            .accessibilityElement(children: .combine)
-        }
+        SystemSettingsView()
         PanelSwitch(title: "Show version in menu bar", isOn: $preferences.showVersion)
         Divider()
         ProjectLink()
