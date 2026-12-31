@@ -1,0 +1,25 @@
+# macOS and editor state
+.DS_Store
+.vscode/
+xcuserdata/
+*.xcuserstate
+
+# Swift builds and distribution
+.build/
+.swiftpm/
+/dist/
+*.app/
+*.dSYM/
+*.zip
+
+# Local development notes
+/AGENTS.md
+/HANDOFF.md
+
+# Local configuration and signing material
+.env
+.env.*
+*.key
+*.pem
+*.p12
+*.pfx
