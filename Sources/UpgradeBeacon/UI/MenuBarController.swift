@@ -14,11 +14,15 @@ final class MenuBarController: NSObject {
         popover.contentSize = host.view.fittingSize
 
         guard let button = item.button else { return }
-        button.image = NSImage(systemSymbolName: "circle", accessibilityDescription: nil)
+        // Let the menu bar choose the foreground for both the ring and the title.
+        let ring = NSImage(systemSymbolName: "circle", accessibilityDescription: nil)?
+            .withSymbolConfiguration(.init(pointSize: button.font?.pointSize ?? NSFont.systemFontSize,
+                                           weight: .semibold))
+        ring?.isTemplate = true
+        button.image = ring
         button.imagePosition = .imageLeading
         button.imageHugsTitle = true
         button.title = "—"
-        button.contentTintColor = .secondaryLabelColor
         button.setAccessibilityLabel("UpgradeBeacon, release status unavailable")
         button.target = self
         button.action = #selector(togglePanel)
