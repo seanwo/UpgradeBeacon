@@ -40,16 +40,48 @@ enum Screenshots {
             try capture(panel, dark: false, filename: name + ".screenshot.png")
             try capture(panel, dark: true, filename: name + ".dark.screenshot.png")
         }
+        try captureMenuBarExamples()
     }
 
-    private static func sample(_ version: String) -> Release {
+    private static func sample(_ version: String, verdict: Verdict = .approved) -> Release {
         let slug = version.replacingOccurrences(of: ".", with: "-")
-        return Release(version: Version(version)!, verdict: .approved,
+        return Release(version: Version(version)!, verdict: verdict,
                        reportURL: URL(string: "https://greenlightpush.com/releases/macos-\(slug).html"))
     }
 
-    private static func capture(_ panel: some View, dark: Bool, filename: String) throws {
-        let frame = RoundedRectangle(cornerRadius: 12)
+    private static func captureMenuBarExamples() throws {
+        let upgrade = sample("27.0")
+        let examples: [(String, ReleaseStatus, RefreshCoordinator.Freshness)] = [
+            ("approved", .candidate(upgrade), .current),
+            ("pending", .candidate(sample("27.0", verdict: .pending)), .current),
+            ("hold", .candidate(sample("27.0", verdict: .hold)), .current),
+            ("current", .upToDate(sample("26.7")), .current),
+            ("cached", .candidate(upgrade), .unavailable),
+            ("unavailable", .unavailable, .unavailable)
+        ]
+        for (name, status, freshness) in examples {
+            let display = TrackedDisplay(status, freshness: freshness)
+            let preview = HStack(spacing: 5) {
+                Image(systemName: display.symbol)
+                    .resizable()
+                    .fontWeight(.semibold)
+                    .foregroundStyle(display.color.map { Color(nsColor: $0) } ?? .primary)
+                    .frame(width: 12, height: 12)
+                Text(display.version)
+                    .font(Font(NSFont.menuBarFont(ofSize: 13)))
+                    .fixedSize()
+                    .frame(width: 28)
+            }
+            .frame(width: 72, height: 26)
+            for dark in [false, true] {
+                let theme = dark ? ".dark" : ""
+                try capture(preview, dark: dark, filename: "menu-\(name)\(theme).png", radius: 7)
+            }
+        }
+    }
+
+    private static func capture(_ panel: some View, dark: Bool, filename: String, radius: CGFloat = 12) throws {
+        let frame = RoundedRectangle(cornerRadius: radius)
         let view = NSHostingView(rootView: panel
             .background(Color(nsColor: .windowBackgroundColor))
             .clipShape(frame)

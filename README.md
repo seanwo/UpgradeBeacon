@@ -29,15 +29,24 @@ With **Track Major Upgrades** on, UpgradeBeacon follows the newest major version
 
 For example, if you’re running macOS 26, you can follow updates to macOS 26 even when macOS 27 is available. After you install a new major version, **Track Major Upgrades** turns back on.
 
-| Menu bar indicator | What it means |
-| --- | --- |
-| Green dot · Approved | Greenlight recommends the newer release you’re tracking. |
-| Gray dot · Up to date | Your installed version matches the latest release on the tracked line. |
-| Hollow circle · Unavailable | UpgradeBeacon is checking or can’t confirm a current verdict. |
+### Menu bar indicators
+
+These examples are simulated. Turn off **Show version in menu bar** in Settings to see just the circle.
+
+| Menu bar | Status | What it means |
+| --- | --- | --- |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-approved.dark.webp"><img src="docs/images/menu-approved.webp" width="72" alt="Green dot, 27.0"></picture> | **Approved** | Greenlight recommends installing the tracked release. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-pending.dark.webp"><img src="docs/images/menu-pending.webp" width="72" alt="Yellow dot, 27.0"></picture> | **Pending** | Greenlight hasn’t issued a final verdict. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-hold.dark.webp"><img src="docs/images/menu-hold.webp" width="72" alt="Red dot, 27.0"></picture> | **Not recommended** | Greenlight recommends waiting. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-current.dark.webp"><img src="docs/images/menu-current.webp" width="72" alt="Gray dot, 26.7"></picture> | **Up to date** | You’re running the latest release on the tracked line. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-cached.dark.webp"><img src="docs/images/menu-cached.webp" width="72" alt="Hollow circle, 27.0"></picture> | **Last known release** | The version is cached. UpgradeBeacon can’t confirm its current verdict. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-unavailable.dark.webp"><img src="docs/images/menu-unavailable.webp" width="72" alt="Hollow circle, dash"></picture> | **Unavailable** | UpgradeBeacon has no version to show yet or can’t interpret the verdict. |
+
+*Pending and Not recommended are previews. Their Greenlight feed formats haven’t been verified, so unrecognized verdicts appear as Unavailable.*
 
 Choose **View Verdict** to read Greenlight’s reasoning. When the tracked release is approved or you’re up to date, the Mac window icon beside the gear opens **System Settings → General → Software Update**. Check there for updates available to your Mac. You decide whether to install them.
 
-UpgradeBeacon checks at launch, about once an hour, and after waking or reconnecting. Click the circular arrow beside the last check time to refresh. If a check fails, the panel labels cached results **Last known releases**. Unrecognized verdicts appear as unavailable.
+UpgradeBeacon checks at launch, about once an hour, and after waking or reconnecting. Click the circular arrow beside the last check time to refresh. If a check fails, the panel labels cached results **Last known releases**.
 
 ## Install
 
