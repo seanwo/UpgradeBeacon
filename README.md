@@ -6,7 +6,7 @@
 
 UpgradeBeacon puts [Greenlight’s](https://greenlightpush.com/about) recommendations in your Mac’s menu bar. See which release you’re tracking, read the verdict, and get a notification when Greenlight recommends installing it.
 
-![macOS — Pre-release](docs/images/status/pre-release.svg)
+![macOS — Alpha](docs/images/status/alpha.svg)
 
 ## How it works
 
@@ -42,8 +42,6 @@ UpgradeBeacon checks at launch, about once an hour, and after waking or reconnec
 ## Install
 
 UpgradeBeacon requires **macOS 14 Sonoma or later** and supports Apple silicon and Intel Macs.
-
-During pre-release development, [build from source](docs/BUILD.md). When a packaged build is available, follow these steps.
 
 1. Download the **UpgradeBeacon ZIP** and matching `.sha256` file from the [latest release](https://github.com/seanwo/UpgradeBeacon/releases/latest). The app archive is named `UpgradeBeacon-vX.Y.Z.zip`.
 2. [Verify the download](docs/BUILD.md#verify-a-download), extract the ZIP, and drag **UpgradeBeacon.app** to **Applications**.
