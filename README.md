@@ -73,7 +73,7 @@ Report bugs or suggest improvements through [GitHub Issues](https://github.com/s
 
 ## Contact
 
-For help with UpgradeBeacon, contact [support@seanwolabs.com](mailto:support@seanwolabs.com). For development and licensing questions, contact [developer@seanwolabs.com](mailto:developer@seanwolabs.com). You can encrypt your email using our [public key](docs/seanwolabs.asc).
+For development and licensing questions, contact [developer@seanwolabs.com](mailto:developer@seanwolabs.com). You can encrypt your email using our [public key](docs/seanwolabs.asc).
 
 **Fingerprint**
 
