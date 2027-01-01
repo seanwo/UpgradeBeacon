@@ -67,10 +67,10 @@ import Testing
 }
 
 @Test func aboutLinksUseProjectAndPublisherDestinations() {
-    let project = "https://github.com/seanwo/UpgradeBeacon"
+    let project = "https://seanwolabs.com/upgradebeacon"
     #expect(AppInfo.project.absoluteString == project)
-    #expect(AppInfo.privacy.absoluteString == project + "/blob/main/PRIVACY.md")
-    #expect(AppInfo.license.absoluteString == project + "/blob/main/LICENSE")
+    #expect(AppInfo.privacy.absoluteString == project + "/privacy")
+    #expect(AppInfo.license.absoluteString == project + "/license")
     #expect(AppInfo.releases.absoluteString == project + "/releases")
     #expect(AppInfo.issues.absoluteString == project + "/issues")
     #expect(AppInfo.developer.absoluteString == "https://seanwolabs.com/")

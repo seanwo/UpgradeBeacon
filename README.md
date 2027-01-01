@@ -45,7 +45,7 @@ UpgradeBeacon requires **macOS 14 Sonoma or later** and supports Apple silicon a
 
 During pre-release development, [build from source](docs/BUILD.md). When a packaged build is available, follow these steps.
 
-1. Download the **UpgradeBeacon ZIP** and matching `.sha256` file from [GitHub Releases](https://github.com/seanwo/UpgradeBeacon/releases). The app archive is named `UpgradeBeacon-vX.Y.Z.zip`.
+1. Download the **UpgradeBeacon ZIP** and matching `.sha256` file from the [latest release](https://github.com/seanwo/UpgradeBeacon/releases/latest). The app archive is named `UpgradeBeacon-vX.Y.Z.zip`.
 2. [Verify the download](docs/BUILD.md#verify-a-download), extract the ZIP, and drag **UpgradeBeacon.app** to **Applications**.
 3. Open UpgradeBeacon from Applications. Look for the dot in the menu bar. The app has no Dock icon.
 

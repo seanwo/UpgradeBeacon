@@ -4,11 +4,11 @@ enum AppInfo {
     static let version = (Bundle.main.object(forInfoDictionaryKey: "CFBundleShortVersionString") as? String)
         .map { "v" + $0 } ?? "—"
     static let developer = URL(string: "https://seanwolabs.com/")!
-    static let project = URL(string: "https://github.com/seanwo/UpgradeBeacon")!
-    static let license = project.appending(path: "blob/main/LICENSE")
+    static let project = developer.appending(path: "upgradebeacon")
+    static let license = project.appending(path: "license")
     static let releases = project.appending(path: "releases")
     static let issues = project.appending(path: "issues")
-    static let privacy = project.appending(path: "blob/main/PRIVACY.md")
+    static let privacy = project.appending(path: "privacy")
     static let greenlight = URL(string: "https://greenlightpush.com/about")!
 }
 

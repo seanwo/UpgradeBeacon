@@ -27,6 +27,20 @@ Use [brand.css](brand.css) for promotional artwork. Keep native macOS controls a
 - Use `ub-art ub-title-card` for a centered 1920 × 1080 title.
 - Use `ub-headline`, `ub-copy`, and `ub-accent` inside either layout. Add `ub-light` for a light background.
 
+## Public links
+
+| Use | URL |
+| --- | --- |
+| Project website and App Store marketing URL | https://seanwolabs.com/upgradebeacon |
+| Latest release download page | https://seanwolabs.com/upgradebeacon/download |
+| Store link in promotional materials | https://seanwolabs.com/upgradebeacon/store |
+| Issue reports and App Store support URL | https://seanwolabs.com/upgradebeacon/issues |
+| Privacy policy and App Store privacy URL | https://seanwolabs.com/upgradebeacon/privacy |
+| License | https://seanwolabs.com/upgradebeacon/license |
+| Release history | https://seanwolabs.com/upgradebeacon/releases |
+
+The store link points to the latest GitHub release until a Mac App Store listing is available. Verify public access before sharing links.
+
 ## Exports
 
 The header and About screen use the transparent SVG directly. Only the macOS application icon uses a solid navy background. macOS supplies the corner mask.
