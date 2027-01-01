@@ -48,6 +48,17 @@ Choose **View Verdict** to read Greenlight’s reasoning. When the tracked relea
 
 UpgradeBeacon checks at launch, about once an hour, and after waking or reconnecting. Click the circular arrow beside the last check time to refresh. If a check fails, the panel labels cached results **Last known releases**.
 
+### Approval notifications
+
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/notification.dark.webp">
+    <img src="docs/images/notification.webp" width="360" alt="macOS 27.0 approved. Greenlight now recommends this upgrade.">
+  </picture>
+  <br>
+  <em>Simulated notification. Click the alert to read Greenlight’s verdict.</em>
+</p>
+
 ## Install
 
 UpgradeBeacon requires **macOS 14 Sonoma or later** and supports Apple silicon and Intel Macs.

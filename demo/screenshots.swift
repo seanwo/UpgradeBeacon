@@ -16,12 +16,13 @@ enum Screenshots {
         defer { defaults.removePersistentDomain(forName: suite) }
 
         let installed = Version("26.7")!
+        let upgrade = sample("27.0")
         let coordinator = RefreshCoordinator(
             cache: ReleaseCache(file: URL(fileURLWithPath: "snapshot.json")),
             preferences: TrackingPreferences(defaults: defaults),
             readVersion: { installed },
             fetch: { _ in
-                ReleaseSnapshot(releases: [sample("27.0"), sample(installed.description)],
+                ReleaseSnapshot(releases: [upgrade, sample(installed.description)],
                                 etag: nil, checkedAt: Date().addingTimeInterval(-42))
             })
         await coordinator.refresh()?.value
@@ -40,7 +41,8 @@ enum Screenshots {
             try capture(panel, dark: false, filename: name + ".screenshot.png")
             try capture(panel, dark: true, filename: name + ".dark.screenshot.png")
         }
-        try captureMenuBarExamples()
+        try captureMenuBarExamples(upgrade: upgrade)
+        try NotificationPreview.render(ReleaseNotification(approved: upgrade, installed: installed), scale: scale)
     }
 
     private static func sample(_ version: String, verdict: Verdict = .approved) -> Release {
@@ -49,8 +51,7 @@ enum Screenshots {
                        reportURL: URL(string: "https://greenlightpush.com/releases/macos-\(slug).html"))
     }
 
-    private static func captureMenuBarExamples() throws {
-        let upgrade = sample("27.0")
+    private static func captureMenuBarExamples(upgrade: Release) throws {
         let examples: [(String, ReleaseStatus, RefreshCoordinator.Freshness)] = [
             ("approved", .candidate(upgrade), .current),
             ("pending", .candidate(sample("27.0", verdict: .pending)), .current),

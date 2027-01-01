@@ -13,12 +13,15 @@ work=$(mktemp -d "$PWD/.build/screenshots.XXXXXXXX")
 trap 'rm -rf "$work"' EXIT
 cp demo/marketing/upgradebeacon.svg "$work/UpgradeBeacon.svg"
 
+swift scripts/render-logo.swift
+cp .build/UpgradeBeacon.iconset/icon_128x128.png "$work/AppIcon.png"
+
 # Compile the real panels without the production entry point or DEBUG controls.
 swiftc -swift-version 6 -parse-as-library \
     Sources/UpgradeBeacon/{Greenlight,Models,Notifications,Refresh,Services,Storage,Tracking,UI}/*.swift \
-    demo/screenshots.swift -o "$work/screenshots"
+    demo/screenshots.swift demo/NotificationPreview.swift -o "$work/screenshots"
 (cd "$work" && ./screenshots -AppleLanguages '(en)' -AppleLocale en_US)
-for image in "$work"/*.png; do
+for image in "$work"/*.screenshot.png "$work"/menu-*.png "$work"/notification*.png; do
     cwebp -quiet -lossless "$image" -o "${image%.png}.webp"
 done
 cp "$work"/*.webp docs/images/
