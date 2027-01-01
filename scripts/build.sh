@@ -34,7 +34,19 @@ mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp demo/marketing/upgradebeacon.svg "$app/Contents/Resources/UpgradeBeacon.svg"
 iconutil -c icns .build/UpgradeBeacon.iconset -o "$app/Contents/Resources/$icon"
 cp "$plist" "$app/Contents/Info.plist"
-cp "$binary" "$app/Contents/MacOS/UpgradeBeacon"
+executable="$app/Contents/MacOS/UpgradeBeacon"
+cp "$binary" "$executable"
+if [[ "$configuration" == release ]]; then
+    # Remove debug paths from the staged copy before signing the bundle.
+    xcrun strip -S "$executable"
+    if LC_ALL=C grep -aFq '/Users/' "$executable"; then
+        echo "Release executable contains a local user path. Build stopped." >&2
+        exit 1
+    else
+        # Only grep's no-match status is safe to accept.
+        [[ $? == 1 ]] || exit 1
+    fi
+fi
 codesign --force --sign - --timestamp=none "$app"
 codesign --verify --strict --all-architectures "$app"
 echo "Built $app"

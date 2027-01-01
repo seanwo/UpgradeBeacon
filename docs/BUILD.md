@@ -37,6 +37,8 @@ shasum -a 256 -c UpgradeBeacon-v*.zip.sha256
 
 The packaging script builds for Apple silicon and Intel, verifies the
 architectures, signs the app ad hoc, and creates a ZIP and checksum locally.
+Before signing, release builds strip debugging symbols from the staged executable
+and stop if it still contains a `/Users/` path. Debug builds retain their symbols.
 The version comes from `Sources/UpgradeBeacon/Resources/Info.plist`.
 The package is unnotarized. Building it does not publish a release.
 
