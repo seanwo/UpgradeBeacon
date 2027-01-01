@@ -23,7 +23,7 @@ Click the menu bar dot to see your installed version and the latest releases. Th
   </picture>
 </p>
 
-*Example with macOS 26.7 installed and macOS 27.0 available. Verdicts are simulated.*
+*Example with macOS 26.7 installed and macOS 27.0 available.*
 
 With **Track Major Upgrades** on, UpgradeBeacon follows the newest major version when one is available. Until then, it tracks **Minor Updates** for your installed version. Turn the switch off to track only updates for your current major version.
 
@@ -39,14 +39,12 @@ These examples are simulated. Turn off **Show version in menu bar** in Settings 
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-pending.dark.webp"><img src="docs/images/menu-pending.webp" width="72" alt="Yellow dot, 27.0"></picture> | **Pending** | Greenlight hasn’t issued a final verdict. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-hold.dark.webp"><img src="docs/images/menu-hold.webp" width="72" alt="Red dot, 27.0"></picture> | **Not recommended** | Greenlight recommends waiting. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-current.dark.webp"><img src="docs/images/menu-current.webp" width="72" alt="Gray dot, 26.7"></picture> | **Up to date** | You’re running the latest release on the tracked line. |
-| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-cached.dark.webp"><img src="docs/images/menu-cached.webp" width="72" alt="Hollow circle, 27.0"></picture> | **Last known release** | The version is cached. UpgradeBeacon can’t confirm its current verdict. |
+| <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-cached.dark.webp"><img src="docs/images/menu-cached.webp" width="72" alt="Hollow circle, 27.0"></picture> | **Last known release** | UpgradeBeacon shows the last version it found but can’t confirm the current verdict. |
 | <picture><source media="(prefers-color-scheme: dark)" srcset="docs/images/menu-unavailable.dark.webp"><img src="docs/images/menu-unavailable.webp" width="72" alt="Hollow circle, dash"></picture> | **Unavailable** | UpgradeBeacon has no version to show yet or can’t interpret the verdict. |
 
-*Pending and Not recommended are previews. Their Greenlight feed formats haven’t been verified, so unrecognized verdicts appear as Unavailable.*
+Choose **View Verdict** to read Greenlight’s reasoning. When the tracked release is **Approved** or **Up to date**, click the window icon beside the gear to open **System Settings → General → Software Update**. You decide what to install.
 
-Choose **View Verdict** to read Greenlight’s reasoning. When the tracked release is approved or you’re up to date, the Mac window icon beside the gear opens **System Settings → General → Software Update**. Check there for updates available to your Mac. You decide whether to install them.
-
-UpgradeBeacon checks at launch, about once an hour, and after waking or reconnecting. Click the circular arrow beside the last check time to refresh. If a check fails, the panel labels cached results **Last known releases**.
+UpgradeBeacon checks Greenlight for new macOS releases and changes to its recommendations at launch, about once an hour, and when your Mac wakes or reconnects to the internet. Click the circular arrow beside the last check time to refresh.
 
 ### Approval notifications
 
@@ -85,7 +83,7 @@ To uninstall, turn off **Launch at login**, choose **Settings → Quit UpgradeBe
 
 ## Privacy & Security
 
-UpgradeBeacon reads your macOS version locally and checks Greenlight’s public feed directly. No account is required. The app has no analytics, advertising, or tracking. See the [Privacy Policy](PRIVACY.md) for details about network requests, local storage, and your choices.
+UpgradeBeacon reads your macOS version locally and checks Greenlight’s public RSS feed directly. No account is required. The app has no analytics, advertising, or tracking. See the [Privacy Policy](PRIVACY.md) for details about network requests, local storage, and your choices.
 
 ## Reporting issues
 

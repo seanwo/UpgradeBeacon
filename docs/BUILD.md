@@ -17,7 +17,7 @@ The installer leaves preferences and cached releases in place.
 
 Use the installed copy consistently. On macOS 27, switching between the build
 directory and `/Applications` can change the position macOS remembers for the
-menu bar item. The same behavior can affect Bartender layouts.
+menu bar item.
 
 Use `scripts/install.sh release` to install the universal build from `dist/release`.
 To build without installing or launching, use `scripts/build.sh` or
