@@ -20,7 +20,7 @@ struct PanelSwitch: View {
                         .contentShape(Rectangle())
                 }
                 .buttonStyle(.plain)
-                .help(explanation)
+                .help(showingHelp.wrappedValue ? "" : explanation)
                 .accessibilityLabel("Help for \(title)")
                 .accessibilityValue(showingHelp.wrappedValue ? "Expanded" : "Collapsed")
                 Spacer()

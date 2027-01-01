@@ -16,9 +16,16 @@ struct MainView: View {
             case .releases:
                 releases
                 Divider()
-                PanelSwitch(title: "Track \(Self.majorUpgradesTitle)",
-                            explanation: "Track minor updates until a newer major version of macOS appears. Turn this off to keep tracking only minor updates.",
-                            isOn: $coordinator.majorUpgrades)
+                VStack(alignment: .leading, spacing: 5) {
+                    PanelSwitch(title: "Track \(Self.majorUpgradesTitle)",
+                                explanation: "Track minor updates until a newer major version of macOS appears. Turn this off to keep tracking only minor updates.",
+                                isOn: $coordinator.majorUpgrades)
+                    if coordinator.shouldShowNoMajorUpgrade {
+                        Text("No newer major version available.")
+                            .font(.caption)
+                            .foregroundStyle(.secondary)
+                    }
+                }
                 Divider()
                 refreshControls
             case .settings:

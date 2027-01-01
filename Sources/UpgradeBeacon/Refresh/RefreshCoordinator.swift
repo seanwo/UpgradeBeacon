@@ -48,6 +48,10 @@ final class RefreshCoordinator: ObservableObject {
         evaluation.tracked(majorUpgrades: majorUpgrades)
     }
 
+    var shouldShowNoMajorUpgrade: Bool {
+        majorUpgrades && freshness == .current && evaluation.majorUpgrade == nil
+    }
+
     var shouldShowSoftwareUpdate: Bool {
         guard freshness == .current else { return false }
         let status = tracked

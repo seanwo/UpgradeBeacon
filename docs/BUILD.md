@@ -40,6 +40,21 @@ architectures, signs the app ad hoc, and creates a ZIP and checksum locally.
 The version comes from `Sources/UpgradeBeacon/Resources/Info.plist`.
 The package is unnotarized. Building it does not publish a release.
 
+## Verify a download
+
+Save the release ZIP and its matching `.sha256` file in Downloads. Before extracting the app, run these commands in Terminal. Replace `1.0.0` with the version you downloaded.
+
+```sh
+cd ~/Downloads
+shasum -a 256 -c UpgradeBeacon-v1.0.0.zip.sha256
+```
+
+Look for `UpgradeBeacon-v1.0.0.zip: OK`. If verification fails, stop and check that both files came from the same release and kept their original names. A matching checksum confirms that the ZIP matches the published file. It cannot independently verify the publisher’s identity.
+
+## README screenshots
+
+See the [screenshot guide](../demo/README.md) to regenerate both appearances using the app’s SwiftUI views.
+
 ## Troubleshooting a generic notification icon
 
 On macOS 27.3.1, notification banners showed a generic icon even though Finder

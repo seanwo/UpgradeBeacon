@@ -1,6 +1,6 @@
 # UpgradeBeacon marketing style
 
-**UpgradeBeacon** · Know when to upgrade macOS. · **seanwo labs**
+**UpgradeBeacon** · Know when to upgrade macOS.
 
 The approved [Broadcast SVG](upgradebeacon.svg) is the master artwork. Two lime signal waves radiate from a dot at the upper-right corner of the mint Command symbol. Preserve the transparent background, clear space, 14-unit Command stroke, and 12-unit waves in the 152-unit viewBox. Use the full-color mark on light or dark backgrounds. The menu bar status dot stays independent of the logo.
 

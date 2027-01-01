@@ -39,13 +39,10 @@ struct AboutView: View {
             resource("Privacy Policy", "hand.raised", AppInfo.privacy)
         }
         Divider()
-        VStack(alignment: .leading, spacing: 6) {
-            Text("UpgradeBeacon is an independent project and is not affiliated with or endorsed by Greenlight or Apple.")
-            Text("Greenlight provides deployment recommendations. Update availability and hardware compatibility are determined by Apple.")
-        }
-        .font(.caption)
-        .foregroundStyle(.secondary)
-        .fixedSize(horizontal: false, vertical: true)
+        Text("UpgradeBeacon is an independent project and is not affiliated with or endorsed by Greenlight.")
+            .font(.caption)
+            .foregroundStyle(.secondary)
+            .fixedSize(horizontal: false, vertical: true)
     }
 
     private func detail(_ label: String, _ value: String, _ url: URL) -> some View {

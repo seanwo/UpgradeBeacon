@@ -1,34 +1,79 @@
 # UpgradeBeacon
 
+*macOS Update & Upgrade Tracking*
+
 **Know when to upgrade macOS.**
 
-UpgradeBeacon is a native macOS menu bar app that shows [Greenlight](https://greenlightpush.com/) deployment recommendations for macOS updates and upgrades.
+UpgradeBeacon puts [Greenlight’s](https://greenlightpush.com/about) recommendations in your Mac’s menu bar. See which release you’re tracking, read the verdict, and get a notification when Greenlight recommends installing it.
 
-With **Track Major Upgrades** on, UpgradeBeacon tracks **Minor Updates** until a newer macOS generation appears in Greenlight, then switches to the latest major upgrade. Turn it off to keep tracking minor updates for your installed generation, including security and patch releases.
+![macOS — Pre-release](docs/images/status/pre-release.svg)
 
-Choose **View Verdict** to read Greenlight’s recommendation for a release. When you’re up to date or Greenlight approves a newer release you’re tracking, the Mac window icon beside the gear opens **Software Update** in System Settings. Apple determines availability and compatibility. You decide whether to install.
+## How it works
 
-Click the circular arrow beside the last check time to refresh Greenlight. Hover over the ⓘ beside a switch for help, or click it to show the explanation below the switch.
+Click the menu bar dot to see your installed version and the latest releases. The row marked **✓ Tracking** controls the menu bar indicator and notifications.
 
-## Notifications and launch at login
+<p align="center">
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/main.dark.screenshot.webp">
+    <img src="docs/images/main.screenshot.webp" width="48%" align="top" alt="UpgradeBeacon tracking an approved major upgrade while the installed macOS version is up to date on its current release line">
+  </picture>
+  <picture>
+    <source media="(prefers-color-scheme: dark)" srcset="docs/images/settings.dark.screenshot.webp">
+    <img src="docs/images/settings.screenshot.webp" width="48%" align="top" alt="UpgradeBeacon Settings with notifications and the menu bar version enabled, and launch at login off">
+  </picture>
+</p>
 
-The first successful check is silent. After that, UpgradeBeacon can notify you when Greenlight approves the release you’re tracking, including a new release approved while your Mac was offline. Pending and hold verdicts are silent. If Greenlight withdraws approval and later approves the same release again, you can receive another alert.
+*Example with macOS 26.7 installed and macOS 27.0 available. Verdicts are simulated.*
 
-Click a notification to view Greenlight’s verdict for that release. You can change **Notifications** and **Launch at login** in UpgradeBeacon’s Settings. Both features respect macOS permissions.
+With **Track Major Upgrades** on, UpgradeBeacon follows the newest major version when one is available. Until then, it tracks **Minor Updates** for your installed version. Turn the switch off to track only updates for your current major version.
 
-When you enable **Launch at login**, macOS may ask for your password. macOS handles authentication directly. If you cancel, UpgradeBeacon won’t retry automatically.
+For example, if you’re running macOS 26, you can follow updates to macOS 26 even when macOS 27 is available. After you install a new major version, **Track Major Upgrades** turns back on.
 
-## Development installation
+| Menu bar indicator | What it means |
+| --- | --- |
+| Green dot · Approved | Greenlight recommends the newer release you’re tracking. |
+| Gray dot · Up to date | Your installed version matches the latest release on the tracked line. |
+| Hollow circle · Unavailable | UpgradeBeacon is checking or can’t confirm a current verdict. |
 
-Run `scripts/install.sh` from the repository root to build, install, and launch the debug app. The script replaces the existing copy of UpgradeBeacon in `/Applications`.
+Choose **View Verdict** to read Greenlight’s reasoning. When the tracked release is approved or you’re up to date, the Mac window icon beside the gear opens **System Settings → General → Software Update**. Check there for updates available to your Mac. You decide whether to install them.
 
-Use **`/Applications/UpgradeBeacon.app`** for everyday testing. On macOS 27, launching from a build directory can result in a separate saved menu bar position and inconsistent placement in Bartender.
+UpgradeBeacon checks at launch, about once an hour, and after waking or reconnecting. Click the circular arrow beside the last check time to refresh. If a check fails, the panel labels cached results **Last known releases**. Unrecognized verdicts appear as unavailable.
 
-See [Building UpgradeBeacon](docs/BUILD.md) for prerequisites, testing, and universal builds.
+## Install
 
-## Privacy and contact
+UpgradeBeacon requires **macOS 14 Sonoma or later** and supports Apple silicon and Intel Macs.
 
-Read the [Privacy Policy](PRIVACY.md) for details about local data, network requests, and how to contact us about privacy.
+During pre-release development, [build from source](docs/BUILD.md). When a packaged build is available, follow these steps.
+
+1. Download the **UpgradeBeacon ZIP** and matching `.sha256` file from [GitHub Releases](https://github.com/seanwo/UpgradeBeacon/releases). The app archive is named `UpgradeBeacon-vX.Y.Z.zip`.
+2. [Verify the download](docs/BUILD.md#verify-a-download), extract the ZIP, and drag **UpgradeBeacon.app** to **Applications**.
+3. Open UpgradeBeacon from Applications. Look for the dot in the menu bar. The app has no Dock icon.
+
+The app is ad hoc signed and hasn’t been notarized by Apple. If macOS can’t verify the developer, follow [Apple’s guidance for opening a trusted app](https://support.apple.com/en-us/102445). Only proceed if you trust the source and have verified the download. After trying to open the app, go to **System Settings → Privacy & Security → Open Anyway** and confirm. If macOS reports damage or malware, stop. On a managed Mac, contact your administrator if approval is unavailable.
+
+## Settings
+
+Click the gear to open Settings. Hover over an ⓘ for help or click it to expand the explanation.
+
+- **Notifications** — Allow notifications in macOS to receive approval alerts. The first successful check is silent. After that, a newly approved release can trigger an alert even if it first appeared while your Mac was offline. Click the alert to read the verdict.
+- **Launch at login** — Choose whether UpgradeBeacon opens when you sign in. macOS may ask you to authenticate. You can change your choice at any time.
+- **Show version in menu bar** — Turn this off to show just the dot.
+
+## Update or uninstall
+
+To update UpgradeBeacon itself, check **Settings → About → Release History**. Quit UpgradeBeacon, replace the copy in Applications, and reopen it. Your preferences and cached releases stay on your Mac. UpgradeBeacon doesn’t check for or install app updates automatically.
+
+To uninstall, turn off **Launch at login**, choose **Settings → Quit UpgradeBeacon**, and move the app to the Trash. You can also [remove saved preferences and cached releases](PRIVACY.md#your-choices-and-data-deletion).
+
+## Privacy & Security
+
+UpgradeBeacon reads your macOS version locally and checks Greenlight’s public feed directly. No account is required. The app has no analytics, advertising, or tracking. See the [Privacy Policy](PRIVACY.md) for details about network requests, local storage, and your choices.
+
+## Reporting issues
+
+Report bugs or suggest improvements through [GitHub Issues](https://github.com/seanwo/UpgradeBeacon/issues). Include your macOS version and the UpgradeBeacon version shown in **Settings → About**. Remove personal information from screenshots and logs before sharing them.
+
+## Contact
 
 For help with UpgradeBeacon, contact [support@seanwolabs.com](mailto:support@seanwolabs.com). For development and licensing questions, contact [developer@seanwolabs.com](mailto:developer@seanwolabs.com). You can encrypt your email using our [public key](docs/seanwolabs.asc).
 
@@ -42,8 +87,10 @@ For help with UpgradeBeacon, contact [support@seanwolabs.com](mailto:support@sea
 
 ## License
 
-UpgradeBeacon’s code is available under the [MIT License with Commons Clause v1.0](LICENSE). Greenlight’s recommendations and supporting content are excluded from this license.
+UpgradeBeacon is available under the [MIT License](https://opensource.org/license/mit) with the [Commons Clause v1.0](https://commonsclause.com/). You need [separate permission](mailto:developer@seanwolabs.com) to sell UpgradeBeacon or offer a paid product or service whose value comes entirely or substantially from its functionality.
+
+See [LICENSE](LICENSE) for the full terms. The license covers UpgradeBeacon’s code. It excludes Greenlight’s recommendations and reports.
 
 ---
 
-UpgradeBeacon is an independent seanwo labs project. Powered by Greenlight.
+**Powered by [Greenlight](https://greenlightpush.com/about).** UpgradeBeacon is an independent project and is not affiliated with or endorsed by Greenlight.

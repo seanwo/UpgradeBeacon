@@ -77,6 +77,35 @@ import Testing
     #expect(AppInfo.greenlight.absoluteString == "https://greenlightpush.com/about")
 }
 
+@MainActor @Test func noMajorUpgradeMessageRequiresCurrentDataAndEnabledTracking() async throws {
+    let suite = UUID().uuidString
+    let defaults = try #require(UserDefaults(suiteName: suite))
+    let folder = FileManager.default.temporaryDirectory.appending(path: suite)
+    defer {
+        defaults.removePersistentDomain(forName: suite)
+        try? FileManager.default.removeItem(at: folder)
+    }
+    let installed = Version("26.7")!
+    var rows = [Release(version: installed, verdict: .approved, reportURL: nil)]
+    let coordinator = RefreshCoordinator(cache: ReleaseCache(file: folder.appending(path: "cache.json")),
+        preferences: TrackingPreferences(defaults: defaults), readVersion: { installed },
+        fetch: { _ in ReleaseSnapshot(releases: rows, etag: nil, checkedAt: Date()) })
+    #expect(!coordinator.shouldShowNoMajorUpgrade)
+    await coordinator.refresh()?.value
+    #expect(coordinator.shouldShowNoMajorUpgrade)
+    coordinator.majorUpgrades = false
+    #expect(!coordinator.shouldShowNoMajorUpgrade)
+    coordinator.majorUpgrades = true
+    rows.append(Release(version: Version("27.0")!, verdict: .pending, reportURL: nil))
+    await coordinator.refresh()?.value
+    #expect(!coordinator.shouldShowNoMajorUpgrade)
+    rows.removeLast()
+    await coordinator.refresh()?.value
+    #expect(coordinator.shouldShowNoMajorUpgrade)
+    coordinator.networkChanged(connected: false)
+    #expect(!coordinator.shouldShowNoMajorUpgrade)
+}
+
 @MainActor @Test func softwareUpdateAppearsOnlyForFreshApprovedOrUpToDateStatus() async throws {
     let suite = UUID().uuidString
     let defaults = try #require(UserDefaults(suiteName: suite))
