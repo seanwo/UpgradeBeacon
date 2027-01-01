@@ -22,10 +22,17 @@ for arch in "${architectures[@]}"; do
 done
 
 app="dist/$configuration/UpgradeBeacon.app"
-mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
+icon=$(plutil -extract CFBundleIconFile raw "$plist")
 swift scripts/render-logo.swift
+# Rebuild only the generated bundle so obsolete resources cannot survive a rebuild.
+if [[ -L dist || -L "dist/$configuration" ]]; then
+    echo "Refusing to replace a build through a symlink." >&2
+    exit 1
+fi
+rm -rf "$app"
+mkdir -p "$app/Contents/MacOS" "$app/Contents/Resources"
 cp demo/marketing/upgradebeacon.svg "$app/Contents/Resources/UpgradeBeacon.svg"
-iconutil -c icns .build/UpgradeBeacon.iconset -o "$app/Contents/Resources/UpgradeBeacon.icns"
+iconutil -c icns .build/UpgradeBeacon.iconset -o "$app/Contents/Resources/$icon"
 cp "$plist" "$app/Contents/Info.plist"
 cp "$binary" "$app/Contents/MacOS/UpgradeBeacon"
 codesign --force --sign - --timestamp=none "$app"

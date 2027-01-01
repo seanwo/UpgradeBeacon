@@ -25,7 +25,7 @@ To build without installing or launching, use `scripts/build.sh` or
 
 In debug builds, use **Settings → Debug → Send Test Notification** to test delivery and the verdict link without changing tracking history. Enable notifications first. Release builds omit the Debug page.
 
-The build copies the transparent [Broadcast SVG](../demo/marketing/upgradebeacon.svg) into the app for the panel and About screen. AppKit renders the system icon on navy, and iconutil packages all ten sizes as UpgradeBeacon.icns. See the [marketing guide](../demo/marketing/README.md) for palette and export instructions.
+Each build recreates the app bundle in the selected `dist` directory. It copies the transparent [Broadcast SVG](../demo/marketing/upgradebeacon.svg) into the app for the panel and About screen. AppKit renders the system icon on navy, and iconutil packages all ten sizes as `UpgradeBeacon.icns`. See the [marketing guide](../demo/marketing/README.md) for palette and export instructions.
 
 ## Check the universal package
 
@@ -39,3 +39,18 @@ The packaging script builds for Apple silicon and Intel, verifies the
 architectures, signs the app ad hoc, and creates a ZIP and checksum locally.
 The version comes from `Sources/UpgradeBeacon/Resources/Info.plist`.
 The package is unnotarized. Building it does not publish a release.
+
+## Troubleshooting a generic notification icon
+
+On macOS 27.3.1, notification banners showed a generic icon even though Finder
+and System Settings showed the correct artwork. Reinstalling UpgradeBeacon and
+resetting its notification permissions did not help.
+
+On the affected Mac, quitting UpgradeBeacon, clearing the user's
+`com.apple.iconservices` and `com.apple.iconservicesagent` caches, restarting
+the user's IconServices agent and Notification Center, and rebooting restored
+the icon. A fresh test notification confirmed the fix with the original
+`com.seanwolabs.UpgradeBeacon` bundle ID and the same installed build.
+
+The exact cause is unknown. These caches are shared across apps in the user
+account. Keep this recovery step out of routine builds and installations.
